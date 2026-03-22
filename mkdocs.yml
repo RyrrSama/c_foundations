@@ -1,0 +1,17 @@
+site_name: C Learning Path
+site_description: Structured notes and examples for C learning
+site_author: Ramkumar.E
+
+nav:
+  - Home: index.md
+  - Learning Path: learning-path.md
+  - Topics: topics/index.md
+  - Notes: notes/index.md
+  - Notes by Folder: notes-by-folder/index.md
+  - Keyword Index: keywords.md
+  - Code: code/index.md
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
