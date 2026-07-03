@@ -1,0 +1,129 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: Configure Tests",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        "tests",
+        "-B",
+        "tests/build"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "CMake: Build Tests",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "tests/build"
+      ],
+      "group": "build",
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "windows": {
+        "args": [
+          "--build",
+          "tests/build",
+          "--config",
+          "Debug"
+        ],
+        "problemMatcher": [
+          "$msCompile"
+        ]
+      },
+      "linux": {
+        "args": [
+          "--build",
+          "tests/build"
+        ],
+        "problemMatcher": [
+          "$gcc"
+        ]
+      }
+    },
+    {
+      "label": "CMake: Generate Test Executables",
+      "dependsOn": [
+        "CMake: Configure Tests",
+        "CMake: Build Tests"
+      ],
+      "dependsOrder": "sequence",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "CMake: Build and Run Test by Name",
+      "type": "shell",
+      "command": "cmake -S tests -B tests/build; cmake --build tests/build --target ${input:testName}; ctest --test-dir tests/build -R ^${input:testName}$ --output-on-failure",
+      "runOptions": {
+        "reevaluateOnRerun": true
+      },
+      "group": "build",
+      "problemMatcher": [],
+      "windows": {
+        "command": "cmake -S tests -B tests/build; cmake --build tests/build --config Debug --target ${input:testName}; ctest --test-dir tests/build -C Debug -R ^${input:testName}$ --output-on-failure"
+      },
+      "linux": {
+        "command": "cmake -S tests -B tests/build; cmake --build tests/build --target ${input:testName}; ctest --test-dir tests/build -R ^${input:testName}$ --output-on-failure"
+      }
+    },
+    {
+      "label": "CMake: Build Executable by Name",
+      "type": "shell",
+      "command": "cmake -S tests -B tests/build; cmake --build tests/build --target ${input:exeName}",
+      "runOptions": {
+        "reevaluateOnRerun": true
+      },
+      "group": "build",
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "windows": {
+        "command": "cmake -S tests -B tests/build; cmake --build tests/build --config Debug --target ${input:exeName}",
+        "problemMatcher": [
+          "$msCompile"
+        ]
+      },
+      "linux": {
+        "command": "cmake -S tests -B tests/build; cmake --build tests/build --target ${input:exeName}",
+        "problemMatcher": [
+          "$gcc"
+        ]
+      }
+    },
+    {
+      "label": "CMake: Run Executable by Name",
+      "type": "shell",
+      "runOptions": {
+        "reevaluateOnRerun": true
+      },
+      "group": "build",
+      "command": "cmake -S tests -B tests/build; cmake --build tests/build --target ${input:exeName}; ${workspaceFolder}/tests/build/executables/linux/${input:exeName}",
+      "problemMatcher": [],
+      "windows": {
+        "command": "cmake -S tests -B tests/build; cmake --build tests/build --config Debug --target ${input:exeName}; .\\tests\\build\\executables\\winx64\\Debug\\${input:exeName}.exe"
+      },
+      "linux": {
+        "command": "cmake -S tests -B tests/build; cmake --build tests/build --target ${input:exeName}; ${workspaceFolder}/tests/build/executables/linux/${input:exeName}"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "testName",
+      "type": "promptString",
+      "description": "Enter test name for CTest (example: test_01)"
+    },
+    {
+      "id": "exeName",
+      "type": "promptString",
+      "description": "Enter executable name to run (example: test_01)"
+    }
+  ]
+}
